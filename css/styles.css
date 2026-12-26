@@ -109,7 +109,14 @@ input, select, textarea, button { font: inherit; }
 .text-link { font-weight: 600; }
 
 /* Header */
-.site-header { border-bottom: 1px solid var(--rule); }
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  transition: box-shadow 0.2s ease;
+}
+.site-header.is-scrolled { box-shadow: 0 6px 20px rgba(25, 23, 20, 0.08); }
+html { scroll-padding-top: 88px; }
 .site-header .container {
   padding-block: 20px;
   display: flex; flex-wrap: wrap; gap: 16px 32px;
@@ -280,7 +287,7 @@ input, select, textarea, button { font: inherit; }
 .doc-toc a { text-decoration: none; }
 .doc-toc .n { font-family: var(--font-mono); font-size: 12px; color: var(--tape-red); }
 .doc-body { flex: 999 1 560px; min-width: 0; max-width: 760px; }
-.doc-section { border-top: 2px solid var(--ink); padding-top: 20px; margin-bottom: 48px; scroll-margin-top: 24px; }
+.doc-section { border-top: 2px solid var(--ink); padding-top: 20px; margin-bottom: 48px; scroll-margin-top: 96px; }
 .doc-section .n { margin: 0 0 6px; font-family: var(--font-mono); font-size: 13px; color: var(--tape-red); }
 .doc-section h2 { margin: 0 0 14px; font-family: var(--font-display); font-stretch: 85%; font-weight: 700; font-size: 32px; line-height: 1.1; }
 .doc-section p, .doc-section ul { margin: 0 0 14px; color: var(--ink-soft); }
@@ -316,4 +323,63 @@ input, select, textarea, button { font: inherit; }
 @media (max-width: 640px) {
   .page-hero { padding-block: 56px 40px; }
   .intake-form { padding: 20px; }
+}
+
+/* ---------- Mobile menu ---------- */
+.menu-toggle {
+  display: none;
+  width: var(--control-height); height: var(--control-height);
+  margin-right: -10px;
+  align-items: center; justify-content: center;
+  background: transparent; border: 0; border-radius: var(--radius-sm);
+  color: var(--ink); cursor: pointer;
+}
+.menu-toggle:hover { color: var(--tape-red); }
+.menu-backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(25, 23, 20, 0.45);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+.mobile-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 70;
+  width: min(340px, 86vw);
+  display: flex; flex-direction: column;
+  padding: 20px 28px 32px;
+  background: var(--ink); color: var(--on-ink);
+  transform: translateX(100%); visibility: hidden;
+  transition: transform 0.3s ease, visibility 0s linear 0.3s;
+  overflow-y: auto;
+}
+.menu-open .menu-backdrop { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
+.menu-open .mobile-panel { transform: none; visibility: visible; transition: transform 0.3s ease; }
+.menu-open { overflow: hidden; }
+.panel-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+.panel-label { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-ink-soft); }
+.menu-close {
+  width: var(--control-height); height: var(--control-height); margin-right: -12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 0; color: var(--on-ink); cursor: pointer;
+}
+.menu-close:hover { color: var(--tape-red-on-ink); }
+.panel-links { margin: 0; padding: 0; list-style: none; }
+.panel-links li { border-top: 1px solid var(--rule-on-ink); }
+.panel-links li:last-child { border-bottom: 1px solid var(--rule-on-ink); }
+.panel-links a {
+  display: block; padding: 14px 0;
+  font-family: var(--font-display); font-stretch: 85%; font-weight: 700; font-size: 28px; line-height: 1.1;
+  color: var(--on-ink); text-decoration: none;
+}
+.panel-links a:hover, .panel-links .nav-cta { color: var(--tape-red-on-ink); }
+.panel-cta { margin-top: 28px; align-self: flex-start; }
+.mobile-panel :focus-visible { outline-color: var(--tape-red-on-ink); }
+
+@media (max-width: 860px) {
+  .site-nav { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .site-header .container { padding-block: 12px; flex-wrap: nowrap; }
+  html { scroll-padding-top: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-panel, .menu-backdrop, .site-header { transition: none !important; }
 }

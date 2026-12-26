@@ -27,8 +27,29 @@
       <a href="terms.html">How we work</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+    </button>
   </div>
 </header>
+
+<div class="menu-backdrop" data-menu-close></div>
+<nav id="mobile-menu" class="mobile-panel" aria-label="Menu" inert>
+  <div class="panel-top">
+    <p class="panel-label">Menu</p>
+    <button class="menu-close" type="button" aria-label="Close menu" data-menu-close>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+    </button>
+  </div>
+  <ul class="panel-links">
+      <li><a href="index.html#records">Records</a></li>
+      <li><a href="index.html#writers">For songwriters</a></li>
+      <li><a href="start-a-project.html">For brands</a></li>
+      <li><a href="terms.html">How we work</a></li>
+      <li><a class="nav-cta" href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn btn-accent panel-cta" href="index.html#writers">Bring us your songs</a>
+</nav>
 
 <main id="main">
 <section class="container page-hero">
