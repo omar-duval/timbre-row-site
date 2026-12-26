@@ -16,7 +16,7 @@ document.querySelectorAll('form[data-form]').forEach(function (form) {
     if (status) {
       status.textContent = form.dataset.form === 'project'
         ? 'Project inquiries open soon. This form is not sending yet.'
-        : 'Applications open soon. This form is not sending yet.';
+        : 'Conversations open soon. This form is not sending yet.';
     }
   });
 });
