@@ -16,3 +16,13 @@ python3 -m http.server 8080
 ```
 
 Then open http://localhost:8080.
+
+## Pages
+
+- `index.html` — home
+- `start-a-project.html` — brand and project intake form
+- `terms.html` — plain-language terms (draft, pending attorney review)
+- `credits.html` — how releases are credited, including AI use
+- `privacy.html` — privacy policy (draft, pending attorney review)
+
+Forms aren't connected to email yet: submitting shows a "not sending yet" message and sends nothing.
